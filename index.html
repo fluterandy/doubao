@@ -166,7 +166,7 @@ footer h2{font:500 19px/1.5 var(--min);color:#f3efe8;margin-bottom:10px}footer p
 <section class="res" id="res" aria-live="off"></section></div>
 </main>
 <footer><div class="wrap g"><svg aria-hidden="true"><use href="#kamon"/></svg><div><h2>更新</h2><p id="upd"></p><p>标有“日期待确认”的行事依往年惯例推定，请以官方公告为准。</p></div>
-<div><h2>资料来源</h2><p lang="ja">歌舞伎美人、松竹、国立劇場、新国立劇場、東京芸術劇場、東京オペラシティ、サントリーホール、日本相撲協会、浅草寺、GO TOKYO、museum.or.jp</p><p>本页仅提供资讯，不售票。票价、场次与阵容如有变动，以各官方网站为准。</p></div></div></footer>
+<div><h2>资料来源</h2><p lang="ja">歌舞伎美人、松竹、国立劇場、新国立劇場、東京芸術劇場、東京オペラシティ、サントリーホール、NHKホール、王子ホール、すみだトリフォニーホール、第一生命ホール、観世能楽堂、日生劇場、宝塚歌劇、資生堂ギャラリー、DNP文化振興財団、和光、国立映画アーカイブ、Tokyo Art Beat、日本相撲協会、浅草寺、GO TOKYO、museum.or.jp</p><p>本页仅提供资讯，不售票。票价、场次与阵容如有变动，以各官方网站为准。</p></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
 {
@@ -188,6 +188,7 @@ const on=(r,d)=>{if(d<r.s||d>r.e)return false;if(r.days)return r.days.includes(d
 const wkend=()=>{const w=dow(today);return w===0?[today]:[add(today,6-w),add(today,7-w)]};
 const yen=r=>r.p0==null?(/官网|主办/.test(r.price.join(''))?'票价见官网':'票价待公布'):r.p0===0?'免费':r.p0.toLocaleString('en-US')+'円'+(r.price.length>1?' 起':'');
 const hit=(r,noCat)=>(noCat||S.cat==='all'||r.c===S.cat)&&(!S.area||r.area===S.area)&&(S.price===''||(r.p0!=null&&r.p0<=+S.price))&&(!S.q||S.q.toLowerCase().split(/\s+/).every(w=>r._t.includes(w)));
+const noCal=r=>!r.days&&/未公布|官网/.test((r.closed||'')+r.time);
 const inMode=r=>S.mode==='day'?on(r,S.date):S.mode==='week'?wkend().some(d=>on(r,d)):S.mode==='sale'?(r.on&&(r.onEnd||r.on)>=today)||/未公布/.test(r.sale):S.mode==='fav'?favs.has(r.id):true;
 
 const HJ=/[ぁ-んァ-ヶ]/;
@@ -251,7 +252,7 @@ function show(id,from){const r=ALL.find(x=>x.id===id);if(!r)return;back=from||nu
  const row=(n,...v)=>{const w=E('div','rw'),dd=E('dd');dd.append(...v.filter(Boolean));w.append(E('dt','',n),dd);dl.append(w)};
  if(r.e<today)b.append(E('p','warn','本节目已结束。'));
  if(r.est)b.append(E('p','warn','日期或时间依往年惯例推定，请以官方公告为准。'));
- row('日程',E('p','big',r.s===r.e?cn(r.s):cn(r.s)+' 至 '+cn(r.e)),tx('p','',r.time),r.closed?E('p','sub','休馆：'+r.closed):null,r.note?tx('p','sub',r.note):null,r.s!==r.e&&r.closed!=='未公布'&&r.e>=today?cal(r):null,r.s!==r.e&&r.closed!=='未公布'&&r.e>=today?E('p','sub','绿色为'+(r.c==='art'?'开馆日':r.c==='temple'?'举行日':'公演日')):null);
+ row('日程',E('p','big',r.s===r.e?cn(r.s):cn(r.s)+' 至 '+cn(r.e)),tx('p','',r.time),r.closed?E('p','sub','休馆：'+r.closed):null,r.note?tx('p','sub',r.note):null,r.s!==r.e&&!noCal(r)&&r.e>=today?cal(r):null,r.s!==r.e&&!noCal(r)&&r.e>=today?E('p','sub','绿色为'+(r.c==='art'?'开馆日':r.c==='temple'?'举行日':'公演日')):null);
  const mp=E('a','','查看地图');mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.vja+' 東京');mp.target='_blank';mp.rel='noopener';const vj=E('p','sub');vj.append(mp);
  row('会场',jp('p','big',r.venue+(r.venue.includes(r.area)?'':'（'+r.area+'）')),vj);
  row(r.c==='art'?'展出':r.c==='temple'?'参与':'出演',tx('p','',r.who));row(r.c==='temple'?'介绍':r.c==='art'?'展览介绍':'公演介绍',tx('p','',r.about));
