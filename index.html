@@ -125,7 +125,8 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{trans
 .cal{border-collapse:collapse;font-size:13px;text-align:center}.cal caption{text-align:left;font:500 16px/1.8 var(--min)}
 .cal th{font-weight:400;color:var(--mute)}.cal td,.cal th{width:29px;height:29px;padding:0;color:#968b7d}
 .cal .y{color:#fff;background:var(--take);box-shadow:inset 0 0 0 1px var(--shiro)}.cal .t{outline:1px solid var(--ink);outline-offset:-1px}
-.act{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
+.alt{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:22px;font-size:15px;color:var(--mute)}.alt a{color:var(--ink);padding:10px 0;min-height:44px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 16px}
 footer{background:var(--sumi);color:#b9b0a3;--g:var(--sumi);font-size:15px;padding:64px 0 72px}
 .g{display:grid;grid-template-columns:110px 1fr 1fr;gap:56px}
 footer svg{width:104px;height:104px;color:#e9e4db}
@@ -304,6 +305,10 @@ function draw(sync){if(sync===true)$('q').value=S.q;$('area').value=S.area;$('pr
  const t=EV.filter(r=>on(r,today)),n=c=>t.filter(r=>c.includes(r.c)).length,m=n(['temple']);$('now').textContent=$('now2').textContent=cn(today)+'　公演 '+n(['trad','music','stage'])+'　美術展 '+n(['art'])+(m?'　寺社行事 '+m:'')}
 
 function cal(r){const w=E('div','cals');let m=(r.s>today?r.s:today).slice(0,7),k=0;while(m<=r.e.slice(0,7)&&k<3){const t=E('table','cal');t.append(E('caption','',+m.slice(5)+'月'));const h=E('tr');[...WK].forEach(x=>{const th=E('th','',x);th.scope='col';h.append(th)});const th=E('thead');th.append(h);const tb=E('tbody');let tr=E('tr');let d=m+'-01';for(let i=0;i<dow(d);i++)tr.append(E('td'));while(d.slice(0,7)===m){const y=on(r,d)&&d>=today,c=E('td',(y?'y':'')+(d===today?' t':''),+d.slice(8));if(y)c.setAttribute('aria-label',+d.slice(8)+'日 开放');tr.append(c);if(dow(d)===6){tb.append(tr);tr=E('tr')}d=add(d,1)}if(tr.children.length)tb.append(tr);t.append(th,tb);w.append(t);m=d.slice(0,7);k++}return w}
+/* 从日本境外连接时会中断的官网 */
+const LIM=/^https:\/\/(www\.seikado\.or\.jp|shoto-museum\.jp|www\.tpo\.or\.jp)\//;
+/* 手机上在同一页面开启外部链接，避免应用内浏览器出现空白新页；返回键可回到节目 */
+const ext=(c,t,u)=>{const a=E('a',c,t);a.href=/^https:\/\//.test(u)?u:'#';a.rel='noopener';if(!(phone&&self===top))a.target='_blank';return a};
 let back=null;
 function show(id,from){const r=ALL.find(x=>x.id===id)||rec[id];if(!r)return;back=from||null;const D=$('dlg');D.className='d-'+r.c;D.replaceChildren();
  const h=E('div','dh'),t=jp('h2','',r.ja);t.id='dt';const ja=r.zh?tx('p','gl',r.zh):'';const x=E('button','x');x.type='button';x.setAttribute('aria-label','关闭');x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';x.onclick=()=>D.close();
@@ -312,15 +317,16 @@ function show(id,from){const r=ALL.find(x=>x.id===id)||rec[id];if(!r)return;back
  if(r.e<today)b.append(E('p','warn','本节目已结束。'));
  if(r.est)b.append(E('p','warn','日期或时间依往年惯例推定，请以官方公告为准。'));
  row('日程',E('p','big',r.s===r.e?cn(r.s):cn(r.s)+' 至 '+cn(r.e)),tx('p','',r.time),r.closed?E('p','sub','休馆：'+r.closed):null,r.note?tx('p','sub',r.note):null,r.s!==r.e&&!noCal(r)&&r.e>=today?cal(r):null,r.s!==r.e&&!noCal(r)&&r.e>=today?E('p','sub','绿色为'+(r.c==='art'?'开馆日':r.c==='temple'?'举行日':'公演日')):null);
- const mp=E('a','','查看地图');mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.vja+' 東京');mp.target='_blank';mp.rel='noopener';const vj=E('p','sub');vj.append(mp);
+ const mp=E('a','','查看地图');mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.vja+' 東京');mp.rel='noopener';if(!(phone&&self===top))mp.target='_blank';const vj=E('p','sub');vj.append(mp);
  row('会场',jp('p','big',r.venue+(r.venue.includes(r.area)?'':'（'+r.area+'）')),vj);
  row(r.c==='art'?'展出':r.c==='temple'?'参与':'出演',tx('p','',r.who));row(r.c==='temple'?'介绍':r.c==='art'?'展览介绍':'公演介绍',tx('p','',r.about));
  const u=E('ul','px');r.price.forEach(p=>{const m=p.match(/^(.+?) ([\d,～]+円(?:起)?)$/),l=E('li');if(m)l.append(tx('span','',m[1]),E('span','n',m[2]));else l.append(tx('span','',p));u.append(l)});row(r.c==='temple'?'费用':'票价',u);
  const wait=r.on&&r.on>today;row(r.c==='temple'?'参加方式':'购票',r.ontxt?E('p','big',r.ontxt+(wait?'（'+diff(today,r.on)+'天后）':'')):null,tx('p','',r.sale));
- b.append(dl);const ac=E('div','act'),a=E('a','btn p','官方网站');a.href=/^https:\/\//.test(r.link)?r.link:'#';a.target='_blank';a.rel='noopener';ac.append(a);
- if(r.src&&/^https:\/\//.test(r.src)){const s=E('a','btn','资料来源');s.href=r.src;s.target='_blank';s.rel='noopener';ac.append(s)}
+ b.append(dl);const ac=E('div','act'),lim=LIM.test(r.link),src=/^https:\/\//.test(r.src||'')?r.src:'',find='https://www.google.com/search?q='+encodeURIComponent(r.ja+' '+r.vja),o=E('p','alt');
+ ac.append(lim&&src?ext('btn p','资料来源',src):ext('btn p','官方网站',r.link));
+ o.append(E('span','',lim?(src?'官网可能限制日本境外访问，仍可尝试：':'官网可能限制日本境外访问，无法开启时可查看：'):'官网无法开启时可查看：'),...(lim&&src?[ext('','官方网站',r.link)]:src?[ext('','资料来源',src)]:[]),ext('','网络搜索',find));
  const f=E('button','btn');f.type='button';const ft=()=>f.textContent=favs.has(r.id)?'取消收藏':'收藏';ft();f.onclick=()=>{flip(r);ft();modes();list()};ac.append(f);
- b.append(ac,E('p','sub','资料确认日 '+r.chk));D.append(h,b);const first=!D.open;if(first)D.showModal();D.scrollTop=0;x.focus({focusVisible:false});try{first&&location.hash!=='#'+id?history.pushState({d:1},'','#'+id):history.replaceState(history.state,'','#'+id)}catch{}}
+ b.append(o,ac,E('p','sub','资料确认日 '+r.chk));D.append(h,b);const first=!D.open;if(first)D.showModal();D.scrollTop=0;x.focus({focusVisible:false});try{first&&location.hash!=='#'+id?history.pushState({d:1},'','#'+id):history.replaceState(history.state,'','#'+id)}catch{}}
 $('dlg').addEventListener('close',()=>{try{if(location.hash)history.state&&history.state.d?history.back():history.replaceState(null,'',location.pathname+location.search)}catch{}if(back&&back.isConnected)back.focus({preventScroll:true})});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 const route=()=>{const i=decodeURIComponent(location.hash.slice(1));if(i.startsWith('fav=')){const n=i.slice(4).split('.').filter(x=>ALL.some(r=>r.id===x));try{history.replaceState(null,'',location.pathname+location.search)}catch{}if(n.length){n.forEach(x=>favs.add(x));saveFav();S.mode='fav';clear();draw(true)}}else if(i)show(i);else if($('dlg').open)$('dlg').close()};
