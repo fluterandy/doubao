@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>宝宝国豆番付</title>
-<meta name="description" content="东京文艺节目单：歌舞伎、能、狂言、文楽、落語、音乐会、舞台剧、美术展、浅草寺等寺社行事。按日期、周末、开票日、地区和票价查找，写明演什么、谁演、在哪里、多少钱、什么时候开票。每天自动更新。">
+<meta name="description" content="东京文艺节目单：歌舞伎、能、狂言、文楽、落語、音乐会、舞台剧、美术展、浅草寺等寺社行事。按日期、周末、开票日、地区和票价查找，收录日程、会场、出演、票价与开票日。每日更新。">
 <meta property="og:title" content="宝宝国豆番付">
-<meta property="og:description" content="东京的歌舞伎、能、音乐会、美术展和寺社行事，每天更新。">
+<meta property="og:description" content="东京的歌舞伎、能、音乐会、美术展和寺社行事，每日更新。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +25,7 @@ button{background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--take);outline-offset:3px}
 ul{list-style:none;padding:0}
-.wrap{width:min(1180px,100% - 80px);margin-inline:auto}
+.wrap{width:min(1240px,100% - 80px);margin-inline:auto}
 /* 部屋 */
 .room{position:relative;background:var(--sumi);height:clamp(380px,42.86vw,620px);overflow:hidden}
 .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
@@ -42,34 +42,45 @@ ul{list-style:none;padding:0}
 .noren button:hover{color:#fff}
 .noren button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px var(--take2)}
 .bar :focus-visible{outline-color:var(--take2);outline-offset:-4px}
-/* 查找 */
-.find{padding-top:44px}
-.modes{display:flex;flex-wrap:wrap;gap:4px 30px}
+/* 検索 */
+.grid{display:grid;grid-template-columns:322px minmax(0,1fr);gap:clamp(44px,5.5vw,84px);align-items:start}
+.find{position:sticky;top:64px;padding:38px 0 30px;max-height:calc(100vh - 64px);overflow-y:auto;scrollbar-width:none}
+.find::-webkit-scrollbar{display:none}
+.mh{display:grid;grid-template-columns:1fr 44px 44px;align-items:center}
+.mh h2{font:500 24px/1.4 var(--min)}
+.mh button{width:44px;height:44px;display:grid;place-items:center;transition:background .2s}
+.mh button:hover{background:var(--kabe)}.mh button:disabled{opacity:.25;cursor:default;background:none}
+.mh svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.3}
+.mc table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px}
+.mc th{font-weight:400;font-size:13px;color:var(--mute);height:32px;border-bottom:1px solid var(--line)}
+.mc td{padding:0;border-bottom:1px solid var(--line)}
+.mc td button{width:100%;height:50px;display:grid;align-content:center;justify-items:center;gap:1px;transition:background .2s}
+.mc td b{font:500 18px/1.2 var(--min)}.mc td span{font-size:13px;line-height:1.2;color:var(--mute)}
+.mc .we b{color:var(--take)}
+.mc td button:hover{background:var(--kabe)}
+.mc td button:disabled{cursor:default;background:none}.mc td button:disabled b{color:#a89d8f;font-weight:500}
+.mc .td b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.mc td [aria-pressed=true],.mc td [aria-pressed=true]:hover{background:var(--sumi2)}
+.mc td [aria-pressed=true] b{color:#fff}.mc td [aria-pressed=true] span{color:#cfc6b9}
+.mc :focus-visible{outline-offset:-3px}
+.mf{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);min-height:44px}
+.modes{display:flex;flex-wrap:wrap;gap:4px 30px;padding-top:36px}
 .modes button{min-height:44px;color:var(--mute);transition:color .2s}
 .modes button:hover{color:var(--ink)}
 .modes button[aria-pressed=true]{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:9px}
-.strip{display:flex;overflow-x:auto;margin-top:16px;border-block:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent;position:relative}
-.strip[hidden]{display:none}
-.strip button{flex:1 0 70px;padding:15px 0 13px;display:grid;justify-items:center;gap:5px;font-size:13px;line-height:1.3;color:var(--mute);transition:background .2s}
-.strip b{font:500 23px/1.1 var(--min);color:var(--ink)}
-.strip .we b{color:var(--take)}
-.strip button:hover{background:var(--kabe)}
-.strip button[aria-pressed=true]{background:var(--sumi2);color:#cfc6b9}
-.strip button[aria-pressed=true] b{color:#fff}
-.strip :focus-visible{outline-offset:-3px}
-.tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px;margin-top:24px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:12px}.tools label:first-child{grid-column:1/-1}
 .tools label{font-size:13px;color:var(--mute);min-width:0}
 .tools input,.tools select{display:block;width:100%;height:46px;font-size:16px;border:0;border-bottom:1px solid #a99c8b;border-radius:0;background:transparent;color:var(--ink);padding:0;min-width:0;appearance:none}
 .tools select{background:no-repeat right 4px center/11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23665d53'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");padding-right:22px}
 .tools input:focus,.tools select:focus{border-color:var(--ink)}
 /* 番付 */
-.res{padding:56px 0 100px;min-height:60vh}
+.res{padding:26px 0 100px;min-height:60vh;scroll-margin-top:64px}
 .sum{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .sum h2{font:500 clamp(26px,2.7vw,36px)/1.4 var(--min)}
 .sum p{color:var(--mute)}
 .link{min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 .sec{font:500 19px/1.5 var(--min);margin:44px 0 0;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-.tk{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) 270px 158px 44px;column-gap:28px;padding:24px 0;border-bottom:1px solid var(--line);transition:background .25s}
+.tk{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) 132px 44px;column-gap:22px;padding:24px 0;border-bottom:1px solid var(--line);transition:background .25s}
 .tk:hover{background:linear-gradient(90deg,transparent,var(--kabe) 12%,var(--kabe) 88%,transparent)}
 .stub b{display:block;font:500 28px/1.15 var(--min);font-variant-numeric:tabular-nums}
 .stub span{font-size:14px;color:var(--mute)}
@@ -78,7 +89,7 @@ ul{list-style:none;padding:0}
 .open:lang(ja){font-family:var(--min)}
 .open::after{content:"";position:absolute;inset:0}
 .gl{color:var(--mute);font-size:15px;line-height:1.7;margin-top:3px}
-.wh{font-size:15px;line-height:1.7;color:var(--mute)}.wh .ve{color:var(--ink)}
+.wh{grid-column:2;grid-row:2;margin-top:8px;font-size:15px;line-height:1.7;color:var(--mute)}.stub{grid-row:1/3}.pay{grid-column:3;grid-row:1/3}.fav{grid-column:4;grid-row:1}.wh .ve{color:var(--ink)}
 .pay{display:flex;flex-direction:column;font-size:14px;line-height:1.6}
 .yen{font:500 18px/1.5 var(--min)}
 .go{color:var(--take);font-weight:500}.nt{color:var(--mute)}
@@ -116,15 +127,15 @@ footer{background:var(--sumi);color:#b9b0a3;--g:var(--sumi);font-size:15px;paddi
 .g{display:grid;grid-template-columns:110px 1fr 1fr;gap:56px}
 footer svg{width:104px;height:104px;color:#e9e4db}
 footer h2{font:500 19px/1.5 var(--min);color:#f3efe8;margin-bottom:10px}footer p+p{margin-top:10px}
-@media(max-width:1020px){.tk{grid-template-columns:88px minmax(0,1fr) 128px 44px;column-gap:20px}.wh{grid-column:2;grid-row:2;margin-top:8px}.pay{grid-column:3;grid-row:1/3}.fav{grid-column:4;grid-row:1}.stub{grid-row:1/3}.tools{gap:22px}.g{grid-template-columns:1fr 1fr;gap:36px}.g svg{grid-column:1/-1}}
+@media(max-width:1020px){.grid{display:block}.find{position:static;max-height:none;overflow:visible;padding:30px 0 0}.mc td button{height:54px}.tools{grid-template-columns:2fr 1fr 1fr}.tools label:first-child{grid-column:auto}.g{grid-template-columns:1fr 1fr;gap:36px}.g svg{grid-column:1/-1}}
 @media(max-width:760px){.wrap{width:calc(100% - 40px)}
 .room{height:min(100vw,460px)}.room img{object-position:50% 50%}
 .name{left:0;right:0;top:53%;text-align:center}.name h1{font-size:clamp(32px,10vw,52px);letter-spacing:.05em}.name p{display:none}
 .lead{display:block!important}
 .noren{width:auto;margin:0;padding-inline:20px;gap:24px}.noren button{min-height:56px}
-.find{padding-top:26px}.modes{gap:2px 22px}.strip{margin-inline:-20px}.strip button{flex-basis:64px}.strip b{font-size:21px}
+.find{padding-top:22px}.modes{gap:2px 22px;padding-top:26px}.mc td button{height:50px}
 .tools{grid-template-columns:1fr 1fr;gap:18px 22px}.tools label:first-child{grid-column:1/-1}
-.res{padding:42px 0 70px}
+.res{padding:18px 0 70px;scroll-margin-top:56px}
 .tk{grid-template-columns:66px minmax(0,1fr) 44px;column-gap:14px;padding:20px 0}.stub{grid-row:1/4}.stub b{font-size:23px}.stub span{font-size:13px}.open{font-size:18px}
 .wh{grid-column:2/4}.pay{grid-column:2/4;grid-row:3;flex-direction:row;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-top:6px}.yen{font-size:17px}.fav{grid-column:3;margin-right:-8px}
 .dh{padding:26px 70px 26px 20px}.x{right:12px;top:16px}.db{padding:4px 20px 40px}.rw{grid-template-columns:1fr;gap:4px;padding:18px 0}.act .btn{flex:1 1 40%}
@@ -137,31 +148,32 @@ footer h2{font:500 19px/1.5 var(--min);color:#f3efe8;margin-bottom:10px}footer p
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="bean" d="M-2,-31C16,-34 28,-19 27,1C26,21 13,33 -3,31C-16,29 -21,18 -14,9C-9,3 -9,-4 -14,-10C-21,-19 -15,-29 -2,-31Z"/><path id="hil" d="M-9.5,-8C-5,-3 -5,3 -9.500,8" fill="none" stroke="var(--g)" stroke-width="3.6" stroke-linecap="round"/><symbol id="kamon" viewBox="-100 -100 200 200"><circle r="92" fill="none" stroke="currentColor" stroke-width="8"/><g id="km1" transform="translate(0,-41) rotate(62) scale(1.22)" fill="currentColor"><use href="#bean"/><use href="#hil"/></g><g transform="rotate(120)"><use href="#km1"/></g><g transform="rotate(240)"><use href="#km1"/></g></symbol></defs></svg>
 <header class="room">
 <picture><source media="(max-width:760px)" srcset="room-m.webp"><img src="room.webp" alt="土墙上的家纹：圆环里三颗豆子。旁边是木格子、白石台和竹庭。" width="2240" height="960"></picture>
-<div class="name"><h1 lang="ja">宝宝国<wbr>豆番付</h1><p id="now">正在翻开今天的番付…</p></div>
+<div class="name"><h1 lang="ja">宝宝国<wbr>豆番付</h1><p id="now">载入中</p></div>
 </header>
 <p class="lead" id="now2"></p>
 <div class="bar"><nav class="wrap noren" id="noren" aria-label="类别"></nav></div>
-<main class="wrap">
-<section class="find" aria-label="查找">
-<div class="modes" id="modes" role="group" aria-label="查看方式"></div>
-<div class="strip" id="strip" role="group" aria-label="选择日期"></div>
+<main class="wrap grid">
+<aside class="find" aria-label="检索">
+<section class="mc" aria-labelledby="mt"><div class="mh"><h2 id="mt" aria-live="polite"></h2><button type="button" id="mp" aria-label="上个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button><button type="button" id="mn" aria-label="下个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5l7 7-7 7"/></svg></button></div>
+<table><thead><tr id="mw"></tr></thead><tbody id="mb"></tbody></table>
+<p class="mf"><span>日期下方为当日节目数</span><button type="button" class="link" id="mtoday">返回今日</button></p></section>
 <div class="tools">
-<label>搜索<input id="q" type="search" placeholder="人名、节目、场馆，中日文都行" autocomplete="off"></label>
-<label>跳到日期<input id="d" type="date"></label>
+<label>检索<input id="q" type="search" placeholder="人名、节目、会场" autocomplete="off"></label>
 <label>地区<select id="area"></select></label>
-<label>最低票价<select id="price"><option value="">不限</option><option value="0">免费</option><option value="2000">2,000円以内</option><option value="5000">5,000円以内</option><option value="10000">10,000円以内</option></select></label>
-</div></section>
-<section class="res" id="res" aria-live="off"></section>
+<label>票价<select id="price"><option value="">不限</option><option value="0">免费</option><option value="2000">2,000円以下</option><option value="5000">5,000円以下</option><option value="10000">10,000円以下</option></select></label>
+</div></aside>
+<div class="main"><div class="modes" id="modes" role="group" aria-label="显示范围"></div>
+<section class="res" id="res" aria-live="off"></section></div>
 </main>
-<footer><div class="wrap g"><svg aria-hidden="true"><use href="#kamon"/></svg><div><h2>怎么更新</h2><p id="upd"></p><p>日期过了的节目会按东京时间自动收起。标着“日期待确认”的，日子是按往年惯例排的，出门前请看官网。</p></div>
-<div><h2>资料从哪里来</h2><p lang="ja">歌舞伎美人、松竹、国立劇場、新国立劇場、東京芸術劇場、東京オペラシティ、サントリーホール、日本相撲協会、浅草寺、GO TOKYO、museum.or.jp</p><p>这里不卖票。票价、场次和阵容可能变动，以官网为准。</p></div></div></footer>
+<footer><div class="wrap g"><svg aria-hidden="true"><use href="#kamon"/></svg><div><h2>更新</h2><p id="upd"></p><p>标有“日期待确认”的行事依往年惯例推定，请以官方公告为准。</p></div>
+<div><h2>资料来源</h2><p lang="ja">歌舞伎美人、松竹、国立劇場、新国立劇場、東京芸術劇場、東京オペラシティ、サントリーホール、日本相撲協会、浅草寺、GO TOKYO、museum.or.jp</p><p>本页仅提供资讯，不售票。票价、场次与阵容如有变动，以各官方网站为准。</p></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const NS='http://www.w3.org/2000/svg';
 const CAT={all:'全部',trad:'歌舞伎・能・落語',music:'音楽会',stage:'演劇・舞踊',art:'美術展',temple:'寺社行事'};
-const MODE={day:'按日期',week:'本周末',all:'全部',sale:'开票日',fav:'收藏'};
+const MODE={day:'当日',week:'本周末',all:'全部日程',sale:'开票日程',fav:'收藏'};
 const jst=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const U=d=>{const[a,b,c]=d.split('-').map(Number);return new Date(Date.UTC(a,b-1,c))};
 const add=(d,n)=>{const x=U(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
@@ -186,43 +198,50 @@ function favBtn(r){const b=E('button','fav');b.type='button';const f=()=>{const 
 
 function card(r){
  const li=E('li'),a=E('article','tk'),st=E('div','stub'),b=E('div','bd'),w=E('div','wh'),p=E('div','pay');
- if(S.mode==='sale'&&r.on)st.append(E('b','',md(r.on)),E('span','',r.on<=today?'受理中':'周'+WK[dow(r.on)]+'开票'));
+ if(S.mode==='sale'&&r.on)st.append(E('b','',md(r.on)),E('span','',r.on<=today?'受理中':'周'+WK[dow(r.on)]));
  else if(r.s===r.e)st.append(E('b','',md(r.s)),E('span','','周'+WK[dow(r.s)]));
  else if(r.s>today)st.append(E('b','',md(r.s)),E('span','','至 '+md(r.e)));
- else st.append(E('b','',md(r.e)),E('span','',r.e===today?'今天结束':'为止'));
+ else st.append(E('b','',md(r.e)),E('span','',r.e===today?'今日最终':'最终日'));
  const h=E('h4'),o=jp('button','open',r.ja);o.type='button';o.onclick=()=>show(r.id,o);h.append(o);b.append(h);
  if(r.zh)b.append(tx('p','gl',r.zh));
- w.append(jp('p','ve',r.venue+(r.venue.includes(r.area)?'':'（'+r.area+'）')),tx('p','',(S.mode==='sale'&&r.on?md(r.s)+(r.s===r.e?'':'～'+md(r.e))+' 演出　':'')+r.time));
+ w.append(jp('p','ve',r.venue+(r.venue.includes(r.area)?'':'（'+r.area+'）')),tx('p','',(S.mode==='sale'&&r.on?md(r.s)+(r.s===r.e?'':'～'+md(r.e))+'　':'')+r.time));
  p.append(E('span',r.p0==null?'nt':'yen',yen(r)));
  if(r.on&&r.on>today&&S.mode!=='sale')p.append(E('span','go',r.ontxt));
  if(r.est)p.append(E('span','nt','日期待确认'));
- const left=diff(today,r.e);if(r.s<=today&&left>0&&left<=10&&diff(r.s,r.e)>10)p.append(E('span','nt','还剩'+left+'天'));
+ const left=diff(today,r.e);if(r.s<=today&&left>0&&left<=10&&diff(r.s,r.e)>10)p.append(E('span','nt','剩余'+left+'天'));
  a.append(st,b,w,p,favBtn(r));li.append(a);return li}
 
 function noren(){const n=$('noren');const pre=EV.filter(r=>inMode(r)&&hit(r,true));
  if(!n.children.length)for(const k in CAT){const b=E('button');b.type='button';b.id='cat-'+k;b.append(k==='all'?E('b','',CAT[k]):jp('b','',CAT[k]),E('i'));b.onclick=()=>{S.cat=k;draw()};n.append(b)}
  for(const k in CAT){const b=$('cat-'+k);b.setAttribute('aria-pressed',S.cat===k);b.lastChild.textContent=k==='all'?pre.length:pre.filter(r=>r.c===k).length}}
-function modes(){const m=$('modes');if(!m.children.length)for(const k in MODE){const b=E('button');b.type='button';b.id='mode-'+k;b.onclick=()=>{S.mode=k;if(k==='day')S.date=today;draw()};m.append(b)}
+function modes(){const m=$('modes');if(!m.children.length)for(const k in MODE){const b=E('button');b.type='button';b.id='mode-'+k;b.onclick=()=>{S.mode=k;if(k==='day'){S.date=today;mon=''}else if(k==='week')mon=wkend()[0].slice(0,7);draw()};m.append(b)}
  for(const k in MODE){const b=$('mode-'+k);b.textContent=MODE[k]+(k==='fav'&&favs.size?' '+favs.size:'');b.setAttribute('aria-pressed',S.mode===k)}}
-function strip(){const s=$('strip');s.hidden=S.mode!=='day';if(s.hidden)return;const from=S.date>add(today,27)?add(S.date,-3):today;
- if(s.dataset.f!==from||!s.children.length){s.dataset.f=from;s.replaceChildren();for(let i=0;i<28;i++){const d=add(from,i),w=dow(d),b=E('button',w%6?'':'we');b.type='button';b.dataset.d=d;b.setAttribute('aria-label',cn(d));b.append(E('span','',d===today?'今天':d===add(today,1)?'明天':'周'+WK[w]),E('b','',+d.slice(8)===1||i===0?md(d):+d.slice(8)),E('span'));b.onclick=()=>{S.date=d;draw()};s.append(b)}}
- for(const b of s.children){b.setAttribute('aria-pressed',b.dataset.d===S.date);b.lastChild.textContent=EV.filter(r=>on(r,b.dataset.d)&&hit(r)).length+'项'}
- const c=s.querySelector('[aria-pressed=true]');if(c&&(c.offsetLeft<s.scrollLeft||c.offsetLeft+70>s.scrollLeft+s.clientWidth))s.scrollLeft=c.offsetLeft-s.clientWidth/2+30}
+let mon='';
+function month(){const last=EV.reduce((m,r)=>r.e>m?r.e:m,today).slice(0,7),lo=today.slice(0,7);if(!mon||mon<lo)mon=S.date.slice(0,7);if(mon>last)mon=last;
+ $('mt').textContent=mon.slice(0,4)+'年'+ +mon.slice(5)+'月';$('mp').disabled=mon<=lo;$('mn').disabled=mon>=last;$('mtoday').hidden=S.mode==='day'&&S.date===today&&mon===lo;
+ if(!$('mw').children.length)[...WK].forEach(x=>{const t=E('th','',x);t.scope='col';$('mw').append(t)});
+ const B=$('mb'),wk=wkend(),P=EV.filter(r=>hit(r)),f=document.activeElement&&document.activeElement.dataset.d;B.replaceChildren();let d=mon+'-01',tr=E('tr');for(let i=0;i<dow(d);i++)tr.append(E('td'));
+ while(d.slice(0,7)===mon){const k=d,c=E('td'),b=E('button',(dow(d)%6?'':'we')+(d===today?' td':''));b.type='button';b.dataset.d=d;b.append(E('b','',+d.slice(8)));
+  if(d<today)b.disabled=true;else{const n=P.filter(r=>on(r,k)).length;b.append(E('span','',n||'–'));b.setAttribute('aria-label',cn(d)+'，'+n+'项');b.setAttribute('aria-pressed',S.mode==='day'?S.date===d:S.mode==='week'&&wk.includes(d));b.onclick=()=>{S.mode='day';S.date=k;draw();const y=$('res').getBoundingClientRect().top;if(y>innerHeight*.72)$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+  c.append(b);tr.append(c);if(dow(d)===6){B.append(tr);tr=E('tr')}d=add(d,1)}
+ if(tr.children.length)B.append(tr);if(f){const b=B.querySelector('[data-d="'+f+'"]');if(b)b.focus({preventScroll:true})}}
+const step=n=>{const x=U(mon+'-01');x.setUTCMonth(x.getUTCMonth()+n);mon=x.toISOString().slice(0,7);month()};
+$('mp').onclick=()=>step(-1);$('mn').onclick=()=>step(1);$('mtoday').onclick=()=>{S.mode='day';S.date=today;mon='';draw()};
 const sec=(box,t,L)=>{if(!L.length)return;box.append(E('h3','sec',t));const u=E('ul','list');L.forEach(r=>u.append(card(r)));box.append(u)};
 function list(){const box=$('res');box.replaceChildren();const L=EV.filter(r=>inMode(r)&&hit(r));
  const head=E('div','sum'),wk=wkend();
- head.append(E('h2','',S.mode==='day'?(S.date===today?'今天，':'')+cn(S.date):S.mode==='week'?'这个周末，'+wk.map(md).join(' 和 '):S.mode==='sale'?'接下来的开票日':S.mode==='fav'?'我的收藏':'全部日程'),E('p','',L.length+' 项'));
- if(S.cat!=='all'||S.area||S.price!==''||S.q){const c=E('button','link','清除筛选');c.type='button';c.onclick=()=>{Object.assign(S,{cat:'all',area:'',price:'',q:''});draw(true)};head.append(c)}
+ head.append(E('h2','',S.mode==='day'?cn(S.date):S.mode==='week'?'本周末 '+wk.map(md).join('–'):MODE[S.mode]),E('p','',L.length+' 项'));
+ if(S.cat!=='all'||S.area||S.price!==''||S.q){const c=E('button','link','重置条件');c.type='button';c.onclick=()=>{Object.assign(S,{cat:'all',area:'',price:'',q:''});draw(true)};head.append(c)}
  box.append(head);
- if(!L.length){const e=E('div','empty');const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');u.setAttribute('href','#kamon');s.append(u);s.setAttribute('aria-hidden','true');e.append(s,E('p','',S.mode==='fav'?'还没有收藏。点节目右上角的豆子，就会放到这里。':'这个条件下没有节目。换个日期，或放宽筛选看看。'));box.append(e)}
+ if(!L.length){const e=E('div','empty');const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');u.setAttribute('href','#kamon');s.append(u);s.setAttribute('aria-hidden','true');e.append(s,E('p','',S.mode==='fav'?'暂无收藏。点选节目右侧的豆形图标即可收藏。':'没有符合条件的节目，请调整日期或检索条件。'));box.append(e)}
  const by=(a,b)=>a.s.localeCompare(b.s)||a.e.localeCompare(b.e);
  if(S.mode==='day'||S.mode==='week'){const live=L.filter(r=>r.c!=='art'),one=live.filter(r=>r.c!=='temple').sort((a,b)=>diff(a.s,a.e)-diff(b.s,b.e)||by(a,b)),t=live.filter(r=>r.c==='temple');
   sec(box,'寺社行事',t);sec(box,'公演',one);sec(box,'美術展',L.filter(r=>r.c==='art').sort((a,b)=>a.e.localeCompare(b.e)));
-  if(S.mode==='day'){const off=EV.filter(r=>r.s<=S.date&&r.e>=S.date&&!on(r,S.date)&&hit(r));if(off.length){const d=E('details','rest');d.append(E('summary','','还在会期内，但这天休馆或休演：'+off.length+' 项'));const u=E('ul','list');off.forEach(r=>u.append(card(r)));d.append(u);box.append(d)}}}
- else if(S.mode==='sale'){const a=L.filter(r=>r.on).sort((x,y)=>x.on.localeCompare(y.on));sec(box,'已公布开票日',a);sec(box,'还没公布，先记着',L.filter(r=>!r.on).sort(by))}
- else{const g={};L.sort(by).forEach(r=>{const k=r.s<=today?'0':r.s.slice(0,7);(g[k]??=[]).push(r)});Object.keys(g).sort().forEach(k=>sec(box,k==='0'?'正在进行':+k.slice(5)+'月开始',k==='0'?g[k].sort((a,b)=>a.e.localeCompare(b.e)):g[k]))}}
-function draw(sync){if(sync===true)$('q').value=S.q;$('d').min=today;$('d').value=S.mode==='day'?S.date:'';$('area').value=S.area;$('price').value=S.price;modes();noren();strip();list();store.set('state',S);
- const t=EV.filter(r=>on(r,today)),n=c=>t.filter(r=>c.includes(r.c)).length;$('now').textContent=$('now2').textContent='今天 '+cn(today)+'，东京有 '+n(['trad','music','stage'])+' 场公演、'+n(['art'])+' 个展览'+(n(['temple'])?'、'+n(['temple'])+' 场寺社行事':'')+'。'}
+  if(S.mode==='day'){const off=EV.filter(r=>r.s<=S.date&&r.e>=S.date&&!on(r,S.date)&&hit(r));if(off.length){const d=E('details','rest');d.append(E('summary','','会期内，当日休馆或休演（'+off.length+'项）'));const u=E('ul','list');off.forEach(r=>u.append(card(r)));d.append(u);box.append(d)}}}
+ else if(S.mode==='sale'){const a=L.filter(r=>r.on).sort((x,y)=>x.on.localeCompare(y.on));sec(box,'开票日已公布',a);sec(box,'开票日未公布',L.filter(r=>!r.on).sort(by))}
+ else{const g={};L.sort(by).forEach(r=>{const k=r.s<=today?'0':r.s.slice(0,7);(g[k]??=[]).push(r)});Object.keys(g).sort().forEach(k=>sec(box,k==='0'?'会期中':k.slice(0,4)+'年'+ +k.slice(5)+'月开幕',k==='0'?g[k].sort((a,b)=>a.e.localeCompare(b.e)):g[k]))}}
+function draw(sync){if(sync===true)$('q').value=S.q;$('area').value=S.area;$('price').value=S.price;modes();noren();month();list();store.set('state',S);
+ const t=EV.filter(r=>on(r,today)),n=c=>t.filter(r=>c.includes(r.c)).length,m=n(['temple']);$('now').textContent=$('now2').textContent=cn(today)+'　公演 '+n(['trad','music','stage'])+'　美術展 '+n(['art'])+(m?'　寺社行事 '+m:'')}
 
 function cal(r){const w=E('div','cals');let m=(r.s>today?r.s:today).slice(0,7),k=0;while(m<=r.e.slice(0,7)&&k<3){const t=E('table','cal');t.append(E('caption','',+m.slice(5)+'月'));const h=E('tr');[...WK].forEach(x=>{const th=E('th','',x);th.scope='col';h.append(th)});const th=E('thead');th.append(h);const tb=E('tbody');let tr=E('tr');let d=m+'-01';for(let i=0;i<dow(d);i++)tr.append(E('td'));while(d.slice(0,7)===m){const y=on(r,d)&&d>=today,c=E('td',(y?'y':'')+(d===today?' t':''),+d.slice(8));if(y)c.setAttribute('aria-label',+d.slice(8)+'日 开放');tr.append(c);if(dow(d)===6){tb.append(tr);tr=E('tr')}d=add(d,1)}if(tr.children.length)tb.append(tr);t.append(th,tb);w.append(t);m=d.slice(0,7);k++}return w}
 let back=null;
@@ -230,30 +249,29 @@ function show(id,from){const r=ALL.find(x=>x.id===id);if(!r)return;back=from||nu
  const h=E('div','dh'),t=jp('h2','',r.ja);t.id='dt';const ja=r.zh?tx('p','gl',r.zh):'';const x=E('button','x');x.type='button';x.setAttribute('aria-label','关闭');x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';x.onclick=()=>D.close();
  h.append(jp('p','ct',CAT[r.c]),t,ja,x);const b=E('div','db'),dl=E('dl');
  const row=(n,...v)=>{const w=E('div','rw'),dd=E('dd');dd.append(...v.filter(Boolean));w.append(E('dt','',n),dd);dl.append(w)};
- if(r.e<today)b.append(E('p','warn','这个节目已经结束。'));
- if(r.est)b.append(E('p','warn','日期或时间按往年惯例列出，今年的安排请以官网公告为准。'));
- row('什么时候',E('p','big',r.s===r.e?cn(r.s):cn(r.s)+' 至 '+cn(r.e)),tx('p','',r.time),r.closed?E('p','sub','休馆：'+r.closed):null,r.note?tx('p','sub',r.note):null,r.s!==r.e&&r.closed!=='未公布'&&r.e>=today?cal(r):null,r.s!==r.e&&r.closed!=='未公布'&&r.e>=today?E('p','sub','竹色为'+(r.c==='art'?'开馆日':'有场次的日子')+'。'):null);
- const mp=E('a','','在地图上找');mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.vja+' 東京');mp.target='_blank';mp.rel='noopener';const vj=E('p','sub');vj.append(mp);
- row('在哪里',jp('p','big',r.venue+(r.venue.includes(r.area)?'':'（'+r.area+'）')),vj);
- row(r.c==='art'?'展什么':'谁来演',tx('p','',r.who));row(r.c==='art'?'看点':'演什么',tx('p','',r.about));
- const u=E('ul','px');r.price.forEach(p=>{const m=p.match(/^(.+?) ([\d,～]+円(?:起)?)$/),l=E('li');if(m)l.append(tx('span','',m[1]),E('span','n',m[2]));else l.append(tx('span','',p));u.append(l)});row('多少钱',u);
- const wait=r.on&&r.on>today;row('什么时候订票',r.ontxt?E('p','big',r.ontxt+(wait?'，还有'+diff(today,r.on)+'天':'')):null,tx('p','',r.sale));
- b.append(dl);const ac=E('div','act'),a=E('a','btn p','打开官方页面');a.href=/^https:\/\//.test(r.link)?r.link:'#';a.target='_blank';a.rel='noopener';ac.append(a);
+ if(r.e<today)b.append(E('p','warn','本节目已结束。'));
+ if(r.est)b.append(E('p','warn','日期或时间依往年惯例推定，请以官方公告为准。'));
+ row('日程',E('p','big',r.s===r.e?cn(r.s):cn(r.s)+' 至 '+cn(r.e)),tx('p','',r.time),r.closed?E('p','sub','休馆：'+r.closed):null,r.note?tx('p','sub',r.note):null,r.s!==r.e&&r.closed!=='未公布'&&r.e>=today?cal(r):null,r.s!==r.e&&r.closed!=='未公布'&&r.e>=today?E('p','sub','绿色为'+(r.c==='art'?'开馆日':r.c==='temple'?'举行日':'公演日')):null);
+ const mp=E('a','','查看地图');mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.vja+' 東京');mp.target='_blank';mp.rel='noopener';const vj=E('p','sub');vj.append(mp);
+ row('会场',jp('p','big',r.venue+(r.venue.includes(r.area)?'':'（'+r.area+'）')),vj);
+ row(r.c==='art'?'展出':r.c==='temple'?'参与':'出演',tx('p','',r.who));row(r.c==='temple'?'介绍':r.c==='art'?'展览介绍':'公演介绍',tx('p','',r.about));
+ const u=E('ul','px');r.price.forEach(p=>{const m=p.match(/^(.+?) ([\d,～]+円(?:起)?)$/),l=E('li');if(m)l.append(tx('span','',m[1]),E('span','n',m[2]));else l.append(tx('span','',p));u.append(l)});row(r.c==='temple'?'费用':'票价',u);
+ const wait=r.on&&r.on>today;row(r.c==='temple'?'参加方式':'购票',r.ontxt?E('p','big',r.ontxt+(wait?'（'+diff(today,r.on)+'天后）':'')):null,tx('p','',r.sale));
+ b.append(dl);const ac=E('div','act'),a=E('a','btn p','官方网站');a.href=/^https:\/\//.test(r.link)?r.link:'#';a.target='_blank';a.rel='noopener';ac.append(a);
  if(r.src&&/^https:\/\//.test(r.src)){const s=E('a','btn','资料来源');s.href=r.src;s.target='_blank';s.rel='noopener';ac.append(s)}
  const f=E('button','btn');f.type='button';const ft=()=>f.textContent=favs.has(r.id)?'取消收藏':'收藏';ft();f.onclick=()=>{favs.has(r.id)?favs.delete(r.id):favs.add(r.id);store.set('fav',[...favs]);ft();modes();list()};ac.append(f);
- b.append(ac,E('p','sub','资料核对日：'+r.chk));D.append(h,b);if(!D.open)D.showModal();D.scrollTop=0;x.focus({focusVisible:false});try{history.replaceState(null,'','#'+id)}catch{}}
+ b.append(ac,E('p','sub','资料确认日 '+r.chk));D.append(h,b);if(!D.open)D.showModal();D.scrollTop=0;x.focus({focusVisible:false});try{history.replaceState(null,'','#'+id)}catch{}}
 $('dlg').addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch{}if(back&&back.isConnected)back.focus({preventScroll:true})});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 addEventListener('hashchange',()=>{const i=decodeURIComponent(location.hash.slice(1));if(i)show(i)});
 let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{S.q=e.target.value.trim();if(S.q&&(S.mode==='day'||S.mode==='week'))S.mode='all';draw()},180)});
-$('d').addEventListener('change',e=>{const v=e.target.value;if(v){S.mode='day';S.date=v<today?today:v;draw()}});
 $('area').addEventListener('change',e=>{S.area=e.target.value;draw()});$('price').addEventListener('change',e=>{S.price=e.target.value;draw()});
 const live=()=>{EV=ALL.filter(r=>r.e>=today)};
 async function load(){try{const x=await fetch('events.json',{cache:'no-cache'});if(!x.ok)throw 0;const j=await x.json();updated=j.updated;ALL=j.events;ALL.forEach(r=>r._t=[r.zh,r.ja,r.k,r.who,r.venue,r.vja,r.area,r.about,CAT[r.c]].join(' ').toLowerCase());live();
  const n={};EV.forEach(r=>n[r.area]=(n[r.area]||0)+1);const s=$('area');s.replaceChildren(new Option('不限',''),...Object.keys(n).sort((a,b)=>n[b]-n[a]).map(a=>new Option(a+' '+n[a],a)));if(!n[S.area])S.area='';
- $('upd').textContent='资料最近更新：'+updated+'（东京时间）。每天自动查一次官网，补新节目和开票日。';draw(true);const i=decodeURIComponent(location.hash.slice(1));if(i)show(i)}
- catch(e){const b=$('res');b.replaceChildren();const m=E('div','empty');m.append(E('p','','节目单没有载入成功。'));const r=E('button','btn','再试一次');r.type='button';r.onclick=load;m.append(r);b.append(m);$('now').textContent=$('now2').textContent='节目单暂时打不开。'}}
-document.addEventListener('visibilitychange',()=>{const t=jst();if(!document.hidden&&t!==today&&ALL.length){const w=S.date===today;today=t;if(w||S.date<t)S.date=t;$('strip').replaceChildren();live();draw()}});
+ $('upd').textContent='每日清晨更新。最近更新：'+updated+'（东京时间）';draw(true);const i=decodeURIComponent(location.hash.slice(1));if(i)show(i)}
+ catch(e){const b=$('res');b.replaceChildren();const m=E('div','empty');m.append(E('p','','节目资料载入失败。'));const r=E('button','btn','重新载入');r.type='button';r.onclick=load;m.append(r);b.append(m);$('now').textContent=$('now2').textContent='节目资料载入失败'}}
+document.addEventListener('visibilitychange',()=>{const t=jst();if(!document.hidden&&t!==today&&ALL.length){const w=S.date===today;today=t;if(w||S.date<t)S.date=t;mon='';live();draw()}});
 load();
 }
 </script>
